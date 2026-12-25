@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truth Lens</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <span class="logo-mark">TL</span>
+      <div>
+        <h1>Truth Lens</h1>
+        <p class="tagline">Highlight text → right-click → Fact-check</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>API Keys</h2>
+      <p class="hint">Keys are stored locally in Chrome sync storage on your device.</p>
+
+      <label for="claude-key">Claude API key</label>
+      <input type="password" id="claude-key" placeholder="sk-ant-..." autocomplete="off" />
+
+      <label for="serp-key">SerpAPI key</label>
+      <input type="password" id="serp-key" placeholder="Your SerpAPI key" autocomplete="off" />
+
+      <button type="button" id="save-keys" class="btn-primary">Save keys</button>
+      <p id="save-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="toggle-row">
+        <div>
+          <h2>Auto-check headlines</h2>
+          <p class="hint">Show a “Check headline” button on major news sites.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="auto-check" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel panel-history">
+      <h2>Recent checks</h2>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">No checks yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
